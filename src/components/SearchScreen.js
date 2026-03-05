@@ -31,6 +31,9 @@ export const SearchScreen = () => {
       .then((data) => {
         setContacts(data);
         setNameButton("Buscar");
+        if (data.sebanda89.length === 0 && data.sebanda117.length === 0) {
+          alert("No se encontraron contactos con el criterio proporcionado.");
+        }
       })
       .catch((error) => {
         alert(
