@@ -56,7 +56,7 @@ export const SearchScreen = () => {
               type="text"
               name="criteria"
               className="form-control"
-              placeholder="Phone or Name"
+              placeholder="Phone, Name, Email or Policy #"
               autoComplete="off"
               value={criteria}
               onChange={handleInputChange}
