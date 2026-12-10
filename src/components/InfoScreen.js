@@ -8,6 +8,9 @@ export const InfoScreen = ({ info }) => {
         <li className="list-group-item list-group-item-light">
           <strong>Contacto desde:</strong> {info.CustomerSinceString}
         </li>
+        <li className="list-group-item list-group-item-light">
+          <strong>QQ ID:</strong> {info.CustomerID}
+        </li>
       </ul>
     </div>
   );
