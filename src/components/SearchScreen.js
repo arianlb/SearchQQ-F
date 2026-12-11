@@ -25,9 +25,17 @@ export const SearchScreen = () => {
     if (activeButton) {
       setNameButton("Cargando...");
       fetchCustomers();
+      setContactsCrm({
+        safeCrm: [],
+        trustCrm: [],
+      });
     } else {
       setNameButton2("Cargando...");
       fetchCustomersCRM();
+      setContacts({
+        sebanda89: [],
+        sebanda117: [],
+      });
     }
   };
 
