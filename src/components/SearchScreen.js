@@ -56,7 +56,7 @@ export const SearchScreen = () => {
   };
   
   const fetchCustomersCRM = () => {
-    fetch("http://localhost:8080/api/main/search/crm", {
+    fetch("https://search-qq-b.vercel.app/api/main/search/crm", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
