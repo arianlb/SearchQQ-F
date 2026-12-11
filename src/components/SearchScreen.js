@@ -2,12 +2,19 @@ import { useState } from "react";
 import { useForm } from "../hooks/useForm";
 import { ContactScreen89 } from "./ContactScreen89";
 import { ContactScreen117 } from "./ContactScreen117";
+import { ContactCrm } from "./ContactCrm";
 
 export const SearchScreen = () => {
-  const [nameButton, setNameButton] = useState("Buscar");
+  const [nameButton, setNameButton] = useState("Buscar en QQCatalyst");
+  const [nameButton2, setNameButton2] = useState("Buscar en el CRM");
+  const [activeButton, setActiveButton] = useState(true);
   const [contacts, setContacts] = useState({
     sebanda89: [],
     sebanda117: [],
+  });
+  const [contactsCrm, setContactsCrm] = useState({
+    safeCrm: [],
+    trustCrm: [],
   });
   const [formValues, handleInputChange] = useForm({
     criteria: "",
@@ -15,8 +22,14 @@ export const SearchScreen = () => {
   const { criteria } = formValues;
   const handleSubmit = (e) => {
     e.preventDefault();
-    setNameButton("Cargando...");
-    fetchCustomers();
+    if (activeButton) {
+      setNameButton("Cargando...");
+      fetchCustomers();
+    } else {
+      setNameButton2("Cargando...");
+      fetchCustomersCRM();
+      console.log(contactsCrm);
+    }
   };
 
   const fetchCustomers = () => {
@@ -30,9 +43,33 @@ export const SearchScreen = () => {
       .then((response) => response.json())
       .then((data) => {
         setContacts(data);
-        setNameButton("Buscar");
+        setNameButton("Buscar en QQCatalyst");
         if (data.sebanda89.length === 0 && data.sebanda117.length === 0) {
-          alert("No se encontraron contactos con el criterio proporcionado.");
+          alert("No se encontraron contactos con el criterio proporcionado en QQCatalyst.");
+        }
+      })
+      .catch((error) => {
+        alert(
+          "An error occurred while processing the customers.",
+          error.message,
+        );
+      });
+  };
+  
+  const fetchCustomersCRM = () => {
+    fetch("http://localhost:8080/api/main/search/crm", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(formValues),
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        setContactsCrm(data);
+        setNameButton2("Buscar en el CRM");
+        if (data.trustCrm.length === 0 && data.safeCrm.length === 0) {
+          alert("No se encontraron contactos con el criterio proporcionado en el CRM.");
         }
       })
       .catch((error) => {
@@ -63,8 +100,11 @@ export const SearchScreen = () => {
             />
           </div>
         </div>
-        <button type="submit" className="btn btn-primary mb-3 col-12">
+        <button type="submit" onClick={() => setActiveButton(true)} className="btn btn-primary mb-3 col-12">
           {nameButton}
+        </button>
+        <button type="submit" onClick={() => setActiveButton(false)} className="btn btn-primary mb-3 col-12">
+          {nameButton2}
         </button>
       </form>
 
@@ -85,6 +125,28 @@ export const SearchScreen = () => {
           <div className="card-group">
             {contacts.sebanda117.map((contact) => (
               <ContactScreen117 key={contact.EntityId} contact={contact} />
+            ))}
+          </div>
+        </>
+      )}
+      
+      {contactsCrm.safeCrm.length > 0 && (
+        <>
+          <label className="form-label">Safe CRM</label>
+          <div className="card-group">
+            {contactsCrm.safeCrm.map((contact) => (
+              <ContactCrm key={contact.id} contact={contact} />
+            ))}
+          </div>
+        </>
+      )}
+
+      {contactsCrm.trustCrm.length > 0 && (
+        <>
+          <label className="form-label">Trust CRM</label>
+          <div className="card-group">
+            {contactsCrm.trustCrm.map((contact) => (
+              <ContactCrm key={contact.id} contact={contact} />
             ))}
           </div>
         </>
