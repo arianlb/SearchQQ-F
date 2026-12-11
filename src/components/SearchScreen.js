@@ -28,7 +28,6 @@ export const SearchScreen = () => {
     } else {
       setNameButton2("Cargando...");
       fetchCustomersCRM();
-      console.log(contactsCrm);
     }
   };
 
