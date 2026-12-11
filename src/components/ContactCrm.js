@@ -1,5 +1,3 @@
-import { useState } from "react";
-
 export const ContactCrm = ({ contact }) => {
   return (
     <div className="col m-3">
